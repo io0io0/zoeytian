@@ -1,0 +1,15 @@
+@use "sass:map";
+@use "./variables.scss" as *;
+@use "./syntax.scss";
+@use "./callouts.scss";
+
+// This site renders its pages with the original zoeytian.com (Elementor) styles,
+// loaded from /static/wp/site.css. Quartz's own page styling is reduced to a
+// neutral shell here so it doesn't fight with them. Original: _tools/base.quartz-original.scss
+html { scroll-behavior: smooth; }
+body { margin: 0; padding: 0; background: #fff; }
+.page { max-width: none; margin: 0; padding: 0; }
+.page > #quartz-body { display: block; }
+.page > #quartz-body .center, .page > #quartz-body .center > article { margin: 0; padding: 0; max-width: none; min-width: 0; }
+.page-header, .page > #quartz-body .sidebar, .popover { display: none !important; }
+article > .zt-main { display: block; }

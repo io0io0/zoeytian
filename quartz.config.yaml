@@ -1,0 +1,290 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+configuration:
+  pageTitle: Zoey Tian
+  pageTitleSuffix: ''
+  enableSPA: false
+  enablePopovers: false
+  locale: en-US
+  baseUrl: zoeytian.com
+  ignorePatterns:
+  - private
+  - templates
+  - .obsidian
+  theme:
+    fontOrigin: googleFonts
+    cdnCaching: true
+    typography:
+      header: Montserrat
+      body: Montserrat
+      code: IBM Plex Mono
+    colors:
+      lightMode:
+        light: '#ffffff'
+        lightgray: '#ececec'
+        gray: '#8b8b8b'
+        darkgray: '#3a3a3a'
+        dark: '#111111'
+        secondary: '#111111'
+        tertiary: '#e4572e'
+        highlight: rgba(228,87,46,0.08)
+        textHighlight: '#ffd16655'
+      darkMode:
+        light: '#ffffff'
+        lightgray: '#ececec'
+        gray: '#8b8b8b'
+        darkgray: '#3a3a3a'
+        dark: '#111111'
+        secondary: '#111111'
+        tertiary: '#e4572e'
+        highlight: rgba(228,87,46,0.08)
+        textHighlight: '#ffd16655'
+  links:
+    markdownLinkResolution: shortest
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: true
+plugins:
+- source: '@quartz-community/created-modified-date'
+  enabled: true
+  options:
+    defaultDateType: modified
+    priority:
+    - frontmatter
+    - git
+    - filesystem
+  order: 10
+- source: '@quartz-community/syntax-highlighting'
+  enabled: true
+  options:
+    theme:
+      light: github-light
+      dark: github-dark
+    keepBackground: false
+  order: 20
+- source: '@quartz-community/obsidian-flavored-markdown'
+  enabled: true
+  options:
+    enableInHtmlEmbed: false
+    enableCheckbox: true
+    comments: false
+    highlight: false
+    wikilinks: true
+    callouts: true
+    mermaid: false
+    parseTags: false
+    parseBlockReferences: false
+    enableYouTubeEmbed: true
+    enableVideoEmbed: true
+  order: 40
+- source: '@quartz-community/github-flavored-markdown'
+  enabled: true
+  order: 30
+  options:
+    enableSmartyPants: false
+    linkHeadings: false
+- source: '@quartz-community/table-of-contents'
+  enabled: false
+  order: 50
+  layout:
+    position: right
+    priority: 30
+- source: '@quartz-community/description'
+  enabled: true
+  order: 70
+- source: '@quartz-community/latex'
+  enabled: false
+  options:
+    renderEngine: katex
+  order: 80
+- source: '@quartz-community/citations'
+  enabled: false
+  order: 85
+- source: '@quartz-community/ox-hugo'
+  enabled: false
+  order: 91
+- source: '@quartz-community/roam'
+  enabled: false
+  order: 92
+- source: '@quartz-community/quartz-fonts'
+  enabled: true
+- source: '@quartz-themes/core'
+  enabled: false
+  options:
+    theme: default
+    mode: both
+- source: '@quartz-community/explicit-publish'
+  enabled: false
+- source: '@quartz-community/unlisted-pages'
+  enabled: true
+  options: {}
+  order: 45
+- source: '@quartz-community/encrypted-pages'
+  enabled: false
+  options:
+    iterations: 600000
+    passwordField: password
+    unlistWhenEncrypted: false
+    outputPath: static/encryptedContentIndex.json
+- source: '@quartz-community/stacked-pages'
+  enabled: false
+  layout:
+    position: afterBody
+    priority: 50
+    display: all
+- source: '@quartz-community/alias-redirects'
+  enabled: true
+- source: '@quartz-community/favicon'
+  enabled: true
+- source: '@quartz-community/og-image'
+  enabled: true
+- source: '@quartz-community/cname'
+  enabled: true
+- source: '@quartz-community/canvas-page'
+  enabled: false
+- source: '@quartz-community/content-page'
+  enabled: true
+- source: '@quartz-community/folder-page'
+  enabled: true
+- source: '@quartz-community/tag-page'
+  enabled: false
+- source: '@quartz-community/explorer'
+  enabled: false
+  options:
+    folderDefaultState: open
+    useSavedState: false
+  layout:
+    position: left
+    priority: 50
+- source: '@quartz-community/graph'
+  enabled: false
+  options:
+    localGraph:
+      showTags: false
+    globalGraph:
+      showTags: false
+  layout:
+    position: right
+    priority: 10
+- source: '@quartz-community/search'
+  enabled: false
+  layout:
+    position: left
+    priority: 20
+    group: toolbar
+    groupOptions:
+      grow: true
+- source: '@quartz-community/backlinks'
+  enabled: false
+  layout:
+    position: right
+    priority: 50
+- source: '@quartz-community/article-title'
+  enabled: false
+  layout:
+    position: beforeBody
+    priority: 10
+- source: '@quartz-community/content-meta'
+  enabled: false
+  layout:
+    position: beforeBody
+    priority: 20
+- source: '@quartz-community/tag-list'
+  enabled: false
+  layout:
+    position: beforeBody
+    priority: 30
+- source: '@quartz-community/page-title'
+  enabled: false
+  layout:
+    position: left
+    priority: 10
+- source: '@quartz-community/darkmode'
+  enabled: false
+  layout:
+    position: left
+    priority: 30
+    group: toolbar
+- source: '@quartz-community/reader-mode'
+  enabled: false
+  layout:
+    position: left
+    priority: 35
+    group: toolbar
+- source: '@quartz-community/breadcrumbs'
+  enabled: false
+  layout:
+    position: beforeBody
+    priority: 5
+    condition: not-index
+- source: '@quartz-community/comments'
+  enabled: false
+  options:
+    provider: giscus
+    options: {}
+  layout:
+    position: afterBody
+    priority: 10
+- source: '@quartz-community/footer'
+  enabled: true
+  options:
+    links: {}
+    message: <div class="elementor-kit-4 zt-top"><header class="elementor elementor-13 elementor-location-header" data-elementor-id="13" data-elementor-post-type="elementor_library" data-elementor-type="header"><header class="elementor-element elementor-element-559188e shrinker e-flex e-con-boxed elementor-invisible e-con e-parent" data-e-type="container" data-element_type="container" data-id="559188e" data-settings='{"background_background":"classic","sticky":"top","sticky_effects_offset":100,"animation":"fadeInDown","sticky_on":["desktop","tablet","mobile"],"sticky_offset":0,"sticky_anchor_link_offset":0}'><div class="e-con-inner"><div class="elementor-element elementor-element-a4a55d2 e-con-full ztlogo e-flex e-con e-child" data-e-type="container" data-element_type="container" data-id="a4a55d2"><div class="elementor-element elementor-element-2e46b50 logo elementor-widget elementor-widget-image" data-e-type="widget" data-element_type="widget" data-id="2e46b50" data-widget_type="image.default"><div class="elementor-widget-container"><a href="/"><img alt="" class="attachment-full size-full wp-image-2404" fetchpriority="high" height="80" loading="lazy" src="/images/2023/03/ztlogo-01.svg" width="629"/></a></div></div></div><div class="elementor-element elementor-element-5e71746 e-con-full e-flex e-con e-child" data-e-type="container" data-element_type="container" data-id="5e71746"><div class="elementor-element elementor-element-393017d elementor-nav-menu__align-center elementor-nav-menu--stretch elementor-nav-menu__text-align-center menutoggle elementor-nav-menu--dropdown-tablet elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-e-type="widget" data-element_type="widget" data-id="393017d" data-settings='{"full_width":"stretch","submenu_icon":{"value":"","library":""},"layout":"horizontal","toggle":"burger"}' data-widget_type="nav-menu.default"><div class="elementor-widget-container"><nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-text e--animation-float"><ul class="elementor-nav-menu" id="menu-1-393017d"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home page_item page-item-5 menu-item-42"><a aria-current="page" class="elementor-item" href="/">Home</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44"><a class="elementor-item" href="/projects">Projects</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-45"><a class="elementor-item" href="/services">Services</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43"><a class="elementor-item" href="/contact">Contact</a></li></ul></nav><div aria-expanded="false" aria-label="Menu Toggle" class="elementor-menu-toggle" role="button" tabindex="0"><svg aria-hidden="true" class="elementor-menu-toggle__icon--open e-font-icon-svg e-eicon-menu-bar" role="presentation" viewbox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M104 333H896C929 333 958 304 958 271S929 208 896 208H104C71 208 42 237 42 271S71 333 104 333ZM104 583H896C929 583 958 554 958 521S929 458 896 458H104C71 458 42 487 42 521S71 583 104 583ZM104 833H896C929 833 958 804 958 771S929 708 896 708H104C71 708 42 737 42 771S71 833 104 833Z"></path></svg><svg aria-hidden="true" class="elementor-menu-toggle__icon--close e-font-icon-svg e-eicon-close" role="presentation" viewbox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M742 167L500 408 258 167C246 154 233 150 217 150 196 150 179 158 167 167 154 179 150 196 150 212 150 229 154 242 171 254L408 500 167 742C138 771 138 800 167 829 196 858 225 858 254 829L496 587 738 829C750 842 767 846 783 846 800 846 817 842 829 829 842 817 846 804 846 783 846 767 842 750 829 737L588 500 833 258C863 229 863 200 833 171 804 137 775 137 742 167Z"></path></svg></div><nav aria-hidden="true" class="elementor-nav-menu--dropdown elementor-nav-menu__container"><ul class="elementor-nav-menu" id="menu-2-393017d"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home page_item page-item-5 menu-item-42"><a aria-current="page" class="elementor-item" href="/" tabindex="-1">Home</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44"><a class="elementor-item" href="/projects" tabindex="-1">Projects</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-45"><a class="elementor-item" href="/services" tabindex="-1">Services</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43"><a class="elementor-item" href="/contact" tabindex="-1">Contact</a></li></ul></nav></div></div></div><div class="elementor-element elementor-element-9633311 e-con-full elementor-hidden-tablet elementor-hidden-mobile e-flex e-con e-child" data-e-type="container" data-element_type="container" data-id="9633311"><div class="elementor-element elementor-element-5f16979 elementor-align-right e-transform button elementor-widget elementor-widget-button" data-e-type="widget" data-element_type="widget" data-id="5f16979" data-settings='{"_transform_scale_effect_hover":{"unit":"px","size":0.95,"sizes":[]},"_transform_scale_effect_hover_tablet":{"unit":"px","size":"","sizes":[]},"_transform_scale_effect_hover_mobile":{"unit":"px","size":"","sizes":[]}}' data-widget_type="button.default"><div class="elementor-widget-container"><div class="elementor-button-wrapper"><a class="elementor-button elementor-button-link elementor-size-sm" href="/contact"><span class="elementor-button-content-wrapper"><span class="elementor-button-text">Let's Talk</span></span></a></div></div></div></div></div></header></header></div><div class="elementor-kit-4 zt-bottom"><footer class="elementor elementor-501 elementor-location-footer" data-elementor-id="501" data-elementor-post-type="elementor_library" data-elementor-type="footer"><footer class="elementor-element elementor-element-7a047b1 e-con-full e-flex e-con e-parent" data-e-type="container" data-element_type="container" data-id="7a047b1"><div class="elementor-element elementor-element-bb1184f e-flex e-con-boxed e-con e-child" data-e-type="container" data-element_type="container" data-id="bb1184f"><div class="e-con-inner"><div class="elementor-element elementor-element-a5f4a9d elementor-widget elementor-widget-heading" data-e-type="widget" data-element_type="widget" data-id="a5f4a9d" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">Design is a verb.</h2></div></div><div class="elementor-element elementor-element-e286bf5 elementor-widget elementor-widget-text-editor" data-e-type="widget" data-element_type="widget" data-id="e286bf5" data-widget_type="text-editor.default"><div class="elementor-widget-container"><p>What we learn to do,<br/>We learn by doing.</p></div></div></div></div><div class="elementor-element elementor-element-0657390 e-flex e-con-boxed e-con e-child" data-e-type="container" data-element_type="container" data-id="0657390"><div class="e-con-inner"><div class="elementor-element elementor-element-e081d59 elementor-align-left elementor-widget elementor-widget-lottie" data-e-type="widget" data-element_type="widget" data-id="e081d59" data-settings='{"source":"external_url","source_external_url":{"url":"https:\/\/assets2.lottiefiles.com\/packages\/lf20_beubanrp.json","is_external":"","nofollow":"","custom_attributes":""},"loop":"yes","play_speed":{"unit":"px","size":0.6,"sizes":[]},"lazyload":"yes","link_to":"none","trigger":"arriving_to_viewport","viewport":{"unit":"%","size":"","sizes":{"start":0,"end":100}},"start_point":{"unit":"%","size":0,"sizes":[]},"end_point":{"unit":"%","size":100,"sizes":[]},"renderer":"svg"}' data-widget_type="lottie.default"><div class="elementor-widget-container"><div class="e-lottie__container"><div class="e-lottie__animation"></div></div></div></div><div class="elementor-element elementor-element-aad64cb elementor-widget elementor-widget-text-editor" data-e-type="widget" data-element_type="widget" data-id="aad64cb" data-widget_type="text-editor.default"><div class="elementor-widget-container"><p>Let’s Talk, email me now &gt; <strong>zoeytian20@gmail.com</strong></p></div></div></div></div></footer><footer class="elementor-element elementor-element-ab6ec8f e-con-full e-flex e-con e-parent" data-e-type="container" data-element_type="container" data-id="ab6ec8f"><div class="elementor-element elementor-element-bc6f083 e-con-full e-flex e-con e-child" data-e-type="container" data-element_type="container" data-id="bc6f083"><div class="elementor-element elementor-element-e1eda38 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-e-type="widget" data-element_type="widget" data-id="e1eda38" data-widget_type="divider.default"><div class="elementor-widget-container"><div class="elementor-divider"><span class="elementor-divider-separator"></span></div></div></div><div class="elementor-element elementor-element-509b39d elementor-widget elementor-widget-text-editor" data-e-type="widget" data-element_type="widget" data-id="509b39d" data-widget_type="text-editor.default"><div class="elementor-widget-container"><p>©2021 / ALL RIGHTS RESERVED / ZOEY TIAN</p></div></div></div></footer></footer></div><script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script><script src="/static/wp/zt.js"></script>
+  layout:
+    position: footer
+    priority: 50
+- source: '@quartz-community/recent-notes'
+  enabled: false
+- source: '@quartz-community/spacer'
+  enabled: false
+  options: {}
+  order: 25
+  layout:
+    position: left
+    priority: 25
+    display: mobile-only
+- source: '@quartz-community/bases-page'
+  enabled: false
+  options: {}
+  order: 50
+- source: '@quartz-community/note-properties'
+  enabled: false
+  options:
+    includeAll: false
+    includedProperties:
+    - description
+    - tags
+    - aliases
+    excludedProperties: []
+    hidePropertiesView: false
+  order: 5
+  layout:
+    position: beforeBody
+    priority: 15
+    display: all
+- source: '@quartz-community/obsidian-plugin-excalidraw'
+  enabled: false
+  options:
+    enableInteraction: true
+    darkMode: auto
+    exportPadding: 20
+  order: 50
+layout:
+  groups:
+    toolbar:
+      priority: 35
+      direction: row
+      gap: 0.5rem
+  byPageType:
+    '404':
+      template: full-width
+    content:
+      template: full-width
+    folder:
+      template: full-width
+    tag:
+      exclude:
+      - reader-mode
+      positions:
+        right: []
+    canvas: {}
+    bases: {}
