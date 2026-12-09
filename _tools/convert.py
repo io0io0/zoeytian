@@ -187,6 +187,7 @@ for slug, s in sorted(soups.items()):
     if slug == 'home':   # hero video: use the trimmed 23-second loop (made with ffmpeg from 0:30-0:53 of sequence-01.mp4)
         note = note.replace('"background_video_link":"\\/images\\/2023\\/05\\/sequence-01.mp4","background_video_start":30,"background_video_end":53',
                             '"background_video_link":"\\/images\\/2023\\/05\\/sequence-01-loop.mp4","background_video_start":0,"background_video_end":0')
+    note = note.replace('Social Meida', 'Social Media')   # typo on the old site
     name = 'index' if slug == 'home' else slug
     open(os.path.join(CONTENT, name + '.md'), 'w', encoding='utf-8').write(note)
     written.append(name)
