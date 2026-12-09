@@ -27,6 +27,22 @@
     if (urls.length > 1) { var i = 0, slides = box.children; setInterval(function () { slides[i].className = ''; i = (i + 1) % slides.length; slides[i].className = 'on'; }, +s.background_slideshow_slide_duration || 5000); }
   });
 
+  // 0c. background videos (home page hero): load, autoplay muted, loop the chosen segment
+  $$('[data-settings]').forEach(function (el) {
+    var s = S(el); if (s.background_background !== 'video' || !s.background_video_link) return;
+    var v = $('video.elementor-background-video-hosted', el); if (!v) return;
+    if (window.matchMedia('(max-width: 767px)').matches && s.background_play_on_mobile !== 'yes') return;
+    var start = +s.background_video_start || 0, end = +s.background_video_end || 0;
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.preload = 'auto';
+    v.src = s.background_video_link + (start || end ? '#t=' + start + (end ? ',' + end : '') : '');
+    v.addEventListener('loadedmetadata', function () { if (start) v.currentTime = start; });
+    if (end) v.addEventListener('timeupdate', function () { if (v.currentTime >= end) { v.currentTime = start; v.play(); } });
+    v.addEventListener('ended', function () { v.currentTime = start; v.play(); });
+    v.addEventListener('playing', function () { v.style.opacity = 1; });
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  });
+
   // 1. header to the very top, footer to the very bottom (full width, outside the Quartz column)
   var top = $('.zt-top'), bottom = $('.zt-bottom');
   if (top) document.body.insertBefore(top, document.body.firstChild);

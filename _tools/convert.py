@@ -184,13 +184,18 @@ for slug, s in sorted(soups.items()):
     note = '---\ntitle: %s\n' % json.dumps(title)
     if desc and desc.get('content'): note += 'description: %s\n' % json.dumps(desc['content'])
     note += 'cssclasses:\n  - wp-page\n---\n\n' + one_line(links + '<div class="elementor-kit-4 zt-main">' + finalize(htmlbits) + '</div>') + '\n'
+    if slug == 'home':   # hero video: use the trimmed 23-second loop (made with ffmpeg from 0:30-0:53 of sequence-01.mp4)
+        note = note.replace('"background_video_link":"\\/images\\/2023\\/05\\/sequence-01.mp4","background_video_start":30,"background_video_end":53',
+                            '"background_video_link":"\\/images\\/2023\\/05\\/sequence-01-loop.mp4","background_video_start":0,"background_video_end":0')
     name = 'index' if slug == 'home' else slug
     open(os.path.join(CONTENT, name + '.md'), 'w', encoding='utf-8').write(note)
     written.append(name)
 
 # ---------------- copy images ----------------
 n = 0
+SKIP_COPY = {'2023/05/sequence-01.mp4'}   # replaced by the trimmed sequence-01-loop.mp4
 for rel in local_imgs:
+    if rel.lower() in SKIP_COPY: continue
     dst = os.path.join(IMGDIR, rel.lower())
     if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(os.path.join(DL, 'images', rel)):
         os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(os.path.join(DL, 'images', rel), dst); n += 1

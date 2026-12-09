@@ -61,3 +61,6 @@ footer.elementor-location-footer :is(h1, h2, h3, h4, h5, h6, p, span, a, li, div
 .zt-form-note { margin-top: 16px; font: 15px/1.5 "Montserrat", sans-serif; }
 .zt-form-note.ok { color: #2e7d32; }
 .zt-form-note.err { color: #c62828; }
+
+// home hero background video fills the section
+.elementor-background-video-container .elementor-background-video-hosted { width: 100%; height: 100%; }
