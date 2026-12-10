@@ -237,4 +237,15 @@
         .then(function () { if (btn) { btn.disabled = false; btn.style.opacity = ''; } });
     });
   });
+
+  // 13. back-to-top button (appears after scrolling down)
+  (function () {
+    var b = document.createElement('button');
+    b.className = 'zt-totop'; b.type = 'button'; b.setAttribute('aria-label', 'Back to top');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.body.appendChild(b);
+    var on = function () { b.classList.toggle('show', window.scrollY > Math.max(500, window.innerHeight * 0.8)); };
+    window.addEventListener('scroll', on, { passive: true }); on();
+  })();
 })();

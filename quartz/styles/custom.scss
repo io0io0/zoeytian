@@ -78,6 +78,9 @@ footer.elementor-location-footer :is(h1, h2, h3, h4, h5, h6, p, span, a, li, div
   // project pages: keep the details card below the menu bar (was pulled up 52% of the screen width)
   .elementor-1104 .elementor-element.elementor-element-ede2aa4 { --margin-top: -100px !important; margin-top: -100px !important; }
 
+  // hamburger icon 10% bigger (15px -> 16.5px)
+  .elementor-13 .elementor-element.elementor-element-393017d .elementor-menu-toggle { --nav-menu-icon-size: 16.5px !important; font-size: 16.5px !important; }
+
   // footer: one left edge, calmer type scale, even spacing
   .elementor-501 .elementor-element.elementor-element-7a047b1 { --padding-left: 24px !important; --padding-right: 24px !important; --padding-top: 48px !important; padding: 48px 24px 0 !important; }
   .elementor-501 .elementor-element.elementor-element-bb1184f,
@@ -94,3 +97,20 @@ footer.elementor-location-footer :is(h1, h2, h3, h4, h5, h6, p, span, a, li, div
   .elementor-501 .elementor-element-e1eda38 { margin: 0 0 16px !important; }
   .elementor-501 .elementor-element-509b39d, .elementor-501 .elementor-element-509b39d p { font-size: 11px !important; line-height: 1.6 !important; letter-spacing: 1px !important; margin: 0 !important; }
 }
+
+// back-to-top button
+button.zt-totop.zt-totop {
+  position: fixed; right: 24px; bottom: 24px; z-index: 900;
+  width: 42px; height: 42px; padding: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .92); color: #111; border: 1px solid rgba(0, 0, 0, .12);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .08); cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s, background .2s, color .2s;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+button.zt-totop.zt-totop.show { opacity: 1; visibility: visible; transform: none; }
+button.zt-totop.zt-totop:hover { background: #111; color: #fff; border-color: #111; }
+button.zt-totop.zt-totop:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+@media (max-width: 767px) { button.zt-totop.zt-totop { right: 16px; bottom: 16px; width: 38px; height: 38px; } }
+@media (prefers-reduced-motion: reduce) { button.zt-totop.zt-totop { transition: none; } }
