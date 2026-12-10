@@ -203,7 +203,8 @@
 
   // 12. contact form -> emailed to Zoey through FormSubmit (free, formsubmit.co)
   //     The very first submission triggers a one-time "activate this form" email to the inbox below.
-  var FORM_TO = 'zoeytian20@gmail.com';
+  var FORM_TO = 'zoeytian20@gmail.com';                  // shown to visitors only if sending fails
+  var FORM_ID = 'b1952fafb4dd7f4d7da1b7853d8cb885';      // FormSubmit alias for that inbox (keeps the address out of the code)
   $$('form.elementor-form').forEach(function (f) {
     var btn = $('button[type="submit"], .elementor-button', f);
     var note = function (text, ok) {
@@ -225,7 +226,7 @@
       if (name) data._subject = 'New message from ' + name + ' (zoeytian.com)';
       if (email) data._replyto = email;
       if (btn) { btn.disabled = true; btn.style.opacity = '.6'; }
-      fetch('https://formsubmit.co/ajax/' + FORM_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      fetch('https://formsubmit.co/ajax/' + FORM_ID, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'send failed'); }); })
         .then(function () { f.reset(); note('Thank you! Your message has been sent. I\u2019ll be in touch soon.', true); })
         .catch(function () {
