@@ -3,6 +3,8 @@
 # Terminal shortcut: type  zoeytian   (alias in ~/.zshrc)
 cd "$(dirname "$0")/.." || exit 1
 echo "Publishing zoeytian.com ..."
+# new version number on the site script so browsers fetch the fresh copy
+perl -pi -e "s#/static/wp/zt\.js\?v=\d+#/static/wp/zt.js?v=$(date +%s)#g" quartz.config.yaml
 git add -A
 git commit -q -m "Site update $(date '+%Y-%m-%d %H:%M')" && echo "Saved changes." || echo "No new changes to save."
 if git push -q; then

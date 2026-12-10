@@ -86,10 +86,10 @@ footer.elementor-location-footer :is(h1, h2, h3, h4, h5, h6, p, span, a, li, div
   .elementor-5 .elementor-element.elementor-element-8bfd380 { display: none !important; }
 
   // home: space under "@Dribbble / More Practice / CHECK NOW" 60% smaller (117px -> ~47px)
-  .elementor-5 .elementor-element.elementor-element-2a45339 { --margin-top: -70px !important; margin-top: -70px !important; }
+  .elementor-5 .elementor-element.elementor-element-2a45339 { --margin-top: -93px !important; margin-top: -93px !important; }
 
   // footer: one left edge, calmer type scale, even spacing
-  .elementor-501 .elementor-element.elementor-element-7a047b1 { --padding-left: 24px !important; --padding-right: 24px !important; --padding-top: 58px !important; padding: 58px 24px 0 !important; }
+  .elementor-501 .elementor-element.elementor-element-7a047b1 { --padding-left: 24px !important; --padding-right: 24px !important; --padding-top: 75px !important; padding: 75px 24px 0 !important; }
   .elementor-501 .elementor-element.elementor-element-bb1184f,
   .elementor-501 .elementor-element.elementor-element-0657390,
   .elementor-501 .elementor-element.elementor-element-ab6ec8f,
@@ -125,6 +125,7 @@ button.zt-totop.zt-totop:focus-visible { outline: 2px solid #111; outline-offset
 
 // home (desktop/tablet): space between the Dribbble row and the footer cut in half
 @media (min-width: 768px) {
-  .elementor-5 .elementor-element.elementor-element-51c680e { --min-height: 43px !important; min-height: 43px !important; height: 43px !important; }
+  .elementor-5 .elementor-element.elementor-element-51c680e { --min-height: 140px !important; min-height: 140px !important; height: 140px !important; }
   .elementor-5 .elementor-element.elementor-element-8bfd380 { display: none !important; }
+  .elementor-5 .elementor-element.elementor-element-414ac5b { --spacer-size: 0px !important; display: none !important; }   // 2nd empty spacer (16vh)
 }
