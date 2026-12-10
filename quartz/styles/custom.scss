@@ -64,3 +64,33 @@ footer.elementor-location-footer :is(h1, h2, h3, h4, h5, h6, p, span, a, li, div
 
 // home hero background video fills the section
 .elementor-background-video-container .elementor-background-video-hosted { width: 100%; height: 100%; }
+
+// @Dribbble "More Practice" row (home + projects): four equal square images
+:is(.elementor-5 .elementor-element-2a45339, .elementor-24 .elementor-element-941e09c) > .elementor-widget-image { flex: 1 1 0 !important; min-width: 0; width: auto !important; max-width: none !important; }
+:is(.elementor-5 .elementor-element-2a45339, .elementor-24 .elementor-element-941e09c) > .elementor-widget-image img { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; object-fit: cover; }
+
+// ---------- phones ----------
+@media (max-width: 767px) {
+  // Dribbble row: two per row instead of four tiny squares
+  :is(.elementor-5 .elementor-element-2a45339, .elementor-24 .elementor-element-941e09c) { --flex-wrap: wrap !important; flex-wrap: wrap !important; }
+  :is(.elementor-5 .elementor-element-2a45339, .elementor-24 .elementor-element-941e09c) > .elementor-widget-image { flex: 1 1 calc(50% - 10px) !important; }
+
+  // project pages: keep the details card below the menu bar (was pulled up 52% of the screen width)
+  .elementor-1104 .elementor-element.elementor-element-ede2aa4 { --margin-top: -100px !important; margin-top: -100px !important; }
+
+  // footer: one left edge, calmer type scale, even spacing
+  .elementor-501 .elementor-element.elementor-element-7a047b1 { --padding-left: 24px !important; --padding-right: 24px !important; --padding-top: 48px !important; padding: 48px 24px 0 !important; }
+  .elementor-501 .elementor-element.elementor-element-bb1184f,
+  .elementor-501 .elementor-element.elementor-element-0657390,
+  .elementor-501 .elementor-element.elementor-element-ab6ec8f,
+  .elementor-501 .elementor-element.elementor-element-bc6f083 { --padding-left: 0px !important; --padding-right: 0px !important; padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+  .elementor-501 .elementor-element.elementor-element-0657390 { border: 0 !important; --border-left-width: 0px !important; margin-top: 28px !important; }
+  .elementor-501 .elementor-element.elementor-element-ab6ec8f { --padding-left: 24px !important; --padding-right: 24px !important; padding: 0 24px 36px !important; margin-top: 28px !important; }
+  .elementor-501 .elementor-element.elementor-element-bc6f083 { padding-top: 0 !important; --padding-top: 0px !important; }
+  .elementor-501 .elementor-element-a5f4a9d .elementor-heading-title { font-size: 40px !important; line-height: 1.25 !important; }
+  .elementor-501 .elementor-element-e286bf5, .elementor-501 .elementor-element-e286bf5 p { font-size: 16px !important; line-height: 1.6 !important; margin: 0 !important; }
+  .elementor-501 .elementor-element-aad64cb, .elementor-501 .elementor-element-aad64cb p { font-size: 16px !important; line-height: 1.6 !important; margin: 0 !important; }
+  .elementor-501 .elementor-element-e081d59 { width: 56px !important; max-width: 56px !important; margin: 0 0 8px !important; }
+  .elementor-501 .elementor-element-e1eda38 { margin: 0 0 16px !important; }
+  .elementor-501 .elementor-element-509b39d, .elementor-501 .elementor-element-509b39d p { font-size: 11px !important; line-height: 1.6 !important; letter-spacing: 1px !important; margin: 0 !important; }
+}

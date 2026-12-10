@@ -70,6 +70,7 @@
       var wr = w.getBoundingClientRect(), bar = t.closest('.elementor-location-header > .e-con, .elementor-location-header');
       dd.style.left = (-wr.left) + 'px';
       if (bar) dd.style.top = (bar.getBoundingClientRect().bottom - wr.top) + 'px';
+      dd.style.setProperty('margin-top', '0', 'important');   // no gap between the bar and the menu
     };
     window.addEventListener('resize', stretch);
     var open = function () {
