@@ -249,14 +249,14 @@
     window.addEventListener('scroll', on, { passive: true }); on();
   })();
 
-  // 14. phones: footer email animation as wide as the "Let's Talk, email me now >" line
+  // 14. phones: footer email animation sized to half the width of the "Let's Talk, email me now >" line
   (function () {
     var w = $('.elementor-501 .elementor-element-e081d59'), p = $('.elementor-501 .elementor-element-aad64cb p');
     if (!w || !p || !p.firstChild) return;
     var fit = function () {
       if (window.innerWidth > 767) { w.style.removeProperty('width'); return; }
       var r = document.createRange(); r.selectNodeContents(p.firstChild);
-      var width = Math.round(r.getBoundingClientRect().width);
+      var width = Math.round(r.getBoundingClientRect().width * 0.5);   // half the width of the "Let's Talk" line
       if (width > 0) w.style.setProperty('width', width + 'px', 'important');
     };
     fit(); window.addEventListener('resize', fit);
