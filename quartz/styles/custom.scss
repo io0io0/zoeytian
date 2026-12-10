@@ -81,6 +81,10 @@ footer.elementor-location-footer :is(h1, h2, h3, h4, h5, h6, p, span, a, li, div
   // hamburger icon 10% bigger (15px -> 16.5px)
   .elementor-13 .elementor-element.elementor-element-393017d .elementor-menu-toggle { --nav-menu-icon-size: 16.5px !important; font-size: 16.5px !important; }
 
+  // home: space between the Dribbble row and the footer cut in half (empty spacer section 186px -> 64px)
+  .elementor-5 .elementor-element.elementor-element-51c680e { --min-height: 64px !important; min-height: 64px !important; height: 64px !important; }
+  .elementor-5 .elementor-element.elementor-element-8bfd380 { display: none !important; }
+
   // footer: one left edge, calmer type scale, even spacing
   .elementor-501 .elementor-element.elementor-element-7a047b1 { --padding-left: 24px !important; --padding-right: 24px !important; --padding-top: 48px !important; padding: 48px 24px 0 !important; }
   .elementor-501 .elementor-element.elementor-element-bb1184f,
@@ -90,10 +94,11 @@ footer.elementor-location-footer :is(h1, h2, h3, h4, h5, h6, p, span, a, li, div
   .elementor-501 .elementor-element.elementor-element-0657390 { border: 0 !important; --border-left-width: 0px !important; margin-top: 28px !important; }
   .elementor-501 .elementor-element.elementor-element-ab6ec8f { --padding-left: 24px !important; --padding-right: 24px !important; padding: 0 24px 36px !important; margin-top: 28px !important; }
   .elementor-501 .elementor-element.elementor-element-bc6f083 { padding-top: 0 !important; --padding-top: 0px !important; }
-  .elementor-501 .elementor-element-a5f4a9d .elementor-heading-title { font-size: 40px !important; line-height: 1.25 !important; }
+  .elementor-501 .elementor-element-a5f4a9d .elementor-heading-title { font-size: 48px !important; line-height: 1.2 !important; }
   .elementor-501 .elementor-element-e286bf5, .elementor-501 .elementor-element-e286bf5 p { font-size: 16px !important; line-height: 1.6 !important; margin: 0 !important; }
   .elementor-501 .elementor-element-aad64cb, .elementor-501 .elementor-element-aad64cb p { font-size: 16px !important; line-height: 1.6 !important; margin: 0 !important; }
-  .elementor-501 .elementor-element-e081d59 { width: 56px !important; max-width: 56px !important; margin: 0 0 8px !important; }
+  .elementor-501 .elementor-element-e081d59 { --lottie-container-width: 100% !important; --lottie-container-max-width: 100% !important; max-width: 100% !important; margin: 0 0 12px !important; }
+  .elementor-501 .elementor-element-e081d59 > .elementor-widget-container { padding: 0 !important; }
   .elementor-501 .elementor-element-e1eda38 { margin: 0 0 16px !important; }
   .elementor-501 .elementor-element-509b39d, .elementor-501 .elementor-element-509b39d p { font-size: 11px !important; line-height: 1.6 !important; letter-spacing: 1px !important; margin: 0 !important; }
 }
