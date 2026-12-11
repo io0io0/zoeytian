@@ -143,7 +143,7 @@
       box.outerHTML = '<video class="elementor-video" src="' + s.hosted_url.url + '" controls playsinline></video>';
   });
 
-  // 9. accordion (Services page) — first item open, like Elementor's default
+  // 9. accordion (Services page) — all items start closed on desktop and mobile
   $$('.elementor-accordion').forEach(function (acc) {
     var titles = $$('.elementor-tab-title', acc);
     var set = function (t, on) {
@@ -152,7 +152,7 @@
       if (c) { c.classList.toggle('elementor-active', on); c.style.display = on ? 'block' : 'none'; }
     };
     titles.forEach(function (t, i) {
-      set(t, i === 0);
+      set(t, false);
       t.addEventListener('click', function () { var on = !t.classList.contains('elementor-active'); titles.forEach(function (x) { set(x, false); }); set(t, on); });
     });
   });
